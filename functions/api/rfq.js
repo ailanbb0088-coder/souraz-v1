@@ -25,9 +25,9 @@ export async function onRequestPost({request,env}){
   }
   const values=[reference,name,email,clean(form.get("company"),160),country,category,product,clean(form.get("product_url"),1000),clean(form.get("quantity"),100),clean(form.get("budget"),120),clean(form.get("timeline"),100),clean(form.get("details"),5000),JSON.stringify(attachments),new Date().toISOString()];
   await env.DB.prepare(`INSERT INTO rfqs (reference,name,email,company,country,category,product,product_url,quantity,budget,timeline,details,attachments,created_at) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)`).bind(...values).run();
-  if(env.RESEND_API_KEY&&env.NOTIFY_EMAIL){
+  if(env.RESEND_API_KEY&&env.sales@souraz.com){
    const body=`New SOURAZ enquiry ${reference}\n\nName: ${name}\nEmail: ${email}\nCompany: ${values[3]}\nCountry: ${country}\nCategory: ${category}\nProduct: ${product}\nQuantity: ${values[8]}\nBudget: ${values[9]}\nTimeline: ${values[10]}\nProduct link: ${values[7]}\nDetails: ${values[11]}\nAttachments: ${attachments.join(", ")}`;
-   await fetch("https://api.resend.com/emails",{method:"POST",headers:{"Authorization":`Bearer ${env.RESEND_API_KEY}`,"Content-Type":"application/json"},body:JSON.stringify({from:env.FROM_EMAIL||"SOURAZ Website <onboarding@resend.dev>",to:[env.NOTIFY_EMAIL],subject:`New sourcing enquiry ${reference}`,text:body})});
+   await fetch("https://api.resend.com/emails",{method:"POST",headers:{"Authorization":`Bearer ${env.RESEND_API_KEY}`,"Content-Type":"application/json"},body:JSON.stringify({from:env.resend.souraz.com||"SOURAZ Website <onboarding@resend.dev>",to:[env.sales@souraz.com],subject:`New sourcing enquiry ${reference}`,text:body})});
   }
   return json({ok:true,reference});
  }catch(e){return json({error:"We could not process your request. Please try again later."},500);}
